@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#F5F0E8" />
+<title>OnThisDay — History Unfolding</title>
+<meta name="description" content="What happened on this day in history. Events, births, deaths and holidays from Wikipedia, sorted by era and topic, with a quiz." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+
+<script>
+  /* Set theme before paint to avoid a flash */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+
+<style>
+/* ── Reset & tokens ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+:root {
+  color-scheme: light;
+  --bg:        #F5F0E8;
+  --bg-2:      #EDE6D6;
+  --card:      #FFFDF8;
+  --ink:       #1C1917;
+  --ink-soft:  #3D3530;
+  --ink-muted: #6B5F58;
+  --ink-ghost: #8F8279;
+  --rust:      #C0502A;
+  --border:    rgba(28,25,23,.12);
+  --shadow:    0 6px 24px rgba(28,25,23,.09);
+
+  --c-war:         #A33A2E;
+  --c-disaster:    #CF6A1E;
+  --c-science:     #3F7A5A;
+  --c-exploration: #2F78A3;
+  --c-politics:    #3A5068;
+  --c-sports:      #B98515;
+  --c-culture:     #7C4F86;
+  --c-society:     #7A6A55;
+
+  --ff-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --ff-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --max-w: 860px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg:        #1A1715;
+  --bg-2:      #262220;
+  --card:      #22201D;
+  --ink:       #F5F0E8;
+  --ink-soft:  #D6CEC4;
+  --ink-muted: #A69990;
+  --ink-ghost: #7E7168;
+  --rust:      #E3734D;
+  --border:    rgba(245,240,232,.13);
+  --shadow:    0 8px 28px rgba(0,0,0,.4);
+
+  --c-war:         #E4695A;
+  --c-disaster:    #F09048;
+  --c-science:     #6FBF93;
+  --c-exploration: #66B3E0;
+  --c-politics:    #8FAAC8;
+  --c-sports:      #E6B64A;
+  --c-culture:     #C690D2;
+  --c-society:     #B5A48C;
+}
+.cat-war{--c:var(--c-war)} .cat-disaster{--c:var(--c-disaster)} .cat-science{--c:var(--c-science)}
+.cat-exploration{--c:var(--c-exploration)} .cat-politics{--c:var(--c-politics)} .cat-sports{--c:var(--c-sports)}
+.cat-culture{--c:var(--c-culture)} .cat-society{--c:var(--c-society)}
+
+html { font-size: 16px; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink-soft);
+  font-family: var(--ff-body);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .25s, color .25s;
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--rust); outline-offset: 2px; border-radius: 6px; }
+
+.grain {
+  pointer-events: none; position: fixed; inset: 0; z-index: 0; opacity: .035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .grain { opacity: .025; filter: invert(1); }
+header, main, footer, .tabs { position: relative; z-index: 1; }
+
+/* ── Header ─────────────────────────────────────────────── */
+.site-header { padding: .9rem 1.25rem; border-bottom: 1px solid var(--border); }
+.header-inner { max-width: var(--max-w); margin: 0 auto; display: flex; align-items: center; gap: .9rem; }
+.logo { font-family: var(--ff-display); font-size: 24px; color: var(--ink); letter-spacing: -.01em; }
+.logo i { color: var(--rust); }
+.tagline { font-size: 12px; font-style: italic; letter-spacing: .05em; color: var(--ink-ghost); }
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 17px; background: var(--card);
+  transition: transform .15s;
+}
+.icon-btn:hover { transform: rotate(15deg) scale(1.06); }
+.header-inner .icon-btn { margin-left: auto; }
+
+/* ── Hero ───────────────────────────────────────────────── */
+.hero { padding: 2.5rem 1.25rem 1.25rem; text-align: center; }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .22em; color: var(--ink-ghost); }
+.date-row { display: flex; align-items: center; justify-content: center; gap: clamp(.5rem, 3vw, 2rem); margin: .4rem 0 .6rem; }
+.nav-btn {
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border); background: var(--card);
+  font-size: 26px; line-height: 1; display: grid; place-items: center; color: var(--ink);
+  transition: transform .15s, background .15s; flex-shrink: 0; padding-bottom: 3px;
+}
+.nav-btn:hover { background: var(--bg-2); }
+.nav-btn:active { transform: scale(.92); }
+.hero-date {
+  font-family: var(--ff-display); font-weight: 400; color: var(--ink); line-height: .95;
+  display: flex; align-items: baseline; justify-content: center; gap: .3em; min-width: 0;
+}
+.hero-month { font-size: clamp(40px, 11vw, 88px); font-style: italic; color: var(--rust); }
+.hero-day { font-size: clamp(76px, 22vw, 168px); }
+.hero-date.flip { animation: flip .45s ease; }
+@keyframes flip { 0% { opacity: 0; transform: translateY(10px) scale(.98); } 100% { opacity: 1; transform: none; } }
+.hero-meta { font-size: 13px; color: var(--ink-muted); min-height: 1.6em; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 1rem; }
+.pill-btn, .hero-actions select {
+  background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 15px; font-size: 13px; color: var(--ink-soft); transition: background .15s, transform .1s;
+}
+.pill-btn:hover, .hero-actions select:hover { background: var(--bg-2); }
+.pill-btn:active { transform: scale(.96); }
+.pill-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.pill-btn.primary:hover { opacity: .88; background: var(--ink); }
+.hero-actions select { appearance: none; -webkit-appearance: none; padding-right: 15px; text-align: center; }
+
+/* ── Layout ─────────────────────────────────────────────── */
+main { max-width: var(--max-w); margin: 0 auto; padding: 0 1.25rem 4rem; }
+
+/* ── Spotlight ──────────────────────────────────────────── */
+.spotlight {
+  display: grid; grid-template-columns: 220px 1fr; background: var(--ink); color: var(--bg);
+  border-radius: 20px; overflow: hidden; margin: 1.25rem 0 1.5rem; box-shadow: var(--shadow);
+  animation: rise .5s both;
+}
+[data-theme="dark"] .spotlight { background: #2E2924; color: #F5F0E8; }
+.spot-img { background: #000 center / cover no-repeat; min-height: 190px; }
+.spot-body { padding: 1.3rem 1.5rem; display: flex; flex-direction: column; gap: .5rem; }
+.spot-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; opacity: .65; }
+.spot-year { font-family: var(--ff-display); font-size: 44px; line-height: 1; color: #F0A07F; }
+.spot-text { font-family: var(--ff-display); font-size: clamp(18px, 3.4vw, 22px); line-height: 1.3; }
+.spot-actions { display: flex; gap: 10px; align-items: center; margin-top: auto; padding-top: .4rem; flex-wrap: wrap; }
+.spot-actions button, .spot-actions a {
+  font-size: 12.5px; padding: 6px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3);
+  color: inherit; text-decoration: none; background: rgba(255,255,255,.08);
+}
+.spot-actions button:hover, .spot-actions a:hover { background: rgba(255,255,255,.18); }
+
+/* ── Tabs ───────────────────────────────────────────────── */
+.tabs {
+  display: flex; gap: 4px; padding: 5px; margin: 0 auto 1rem; width: max-content; max-width: 100%;
+  background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border); border-radius: 999px; position: sticky; top: 8px; z-index: 30;
+}
+.tab {
+  display: flex; align-items: center; gap: 7px; padding: 8px 15px; border-radius: 999px;
+  font-size: 13.5px; color: var(--ink-muted); transition: background .15s, color .15s; white-space: nowrap;
+}
+.tab .ti { font-size: 15px; }
+.tab .tc { font-size: 11px; opacity: .65; font-variant-numeric: tabular-nums; }
+.tab:hover { background: var(--bg-2); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.tabs-wrap { position: sticky; top: 0; z-index: 30; padding-top: 8px; display: flex; justify-content: center; pointer-events: none; }
+.tabs-wrap .tabs { pointer-events: auto; position: static; margin-bottom: 0; }
+.tabs-wrap { margin-bottom: 1rem; }
+
+/* ── Toolbar & chips ────────────────────────────────────── */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: .75rem; }
+.seg { display: inline-flex; background: var(--bg-2); border-radius: 999px; padding: 3px; }
+.seg button { padding: 5px 13px; border-radius: 999px; font-size: 12.5px; color: var(--ink-muted); }
+.seg button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.search {
+  flex: 1 1 160px; min-width: 0; background: var(--card); border: 1px solid var(--border);
+  border-radius: 999px; padding: 7px 14px; font-size: 13.5px;
+}
+.search::placeholder { color: var(--ink-ghost); }
+
+.chips {
+  display: flex; gap: 7px; padding: 6px 0 10px; overflow-x: auto; scrollbar-width: none; flex-wrap: wrap;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card); font-size: 12.5px; color: var(--ink-soft);
+  transition: transform .1s, background .15s;
+}
+.chip b { font-weight: 500; font-size: 11px; opacity: .6; }
+.chip:active { transform: scale(.95); }
+.chip[aria-pressed="true"] {
+  background: var(--c, var(--ink)); border-color: transparent; color: #fff;
+}
+[data-theme="dark"] .chip[aria-pressed="true"] { color: #14110F; }
+.chip[aria-pressed="true"] b { opacity: .85; }
+
+/* ── Groups & cards ─────────────────────────────────────── */
+.group { margin-top: 1.75rem; }
+.group-head { display: flex; align-items: baseline; gap: 10px; padding-bottom: .55rem; margin-bottom: .8rem; border-bottom: 1px solid var(--border); }
+.group-head .ge { font-size: 22px; transform: translateY(2px); }
+.group-head h2 { font-family: var(--ff-display); font-weight: 400; font-size: 28px; color: var(--c, var(--ink)); line-height: 1.1; }
+.group-head .gm { margin-left: auto; font-size: 12px; color: var(--ink-ghost); white-space: nowrap; }
+
+.list { display: grid; gap: 10px; }
+.card {
+  --c: var(--ink-ghost);
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--c);
+  border-radius: 14px; overflow: hidden; transition: transform .15s, box-shadow .15s;
+  animation: rise .45s both; animation-delay: calc(var(--i, 0) * 28ms);
+}
+.card:hover { box-shadow: var(--shadow); }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.card > summary, .card > .row {
+  list-style: none; display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; padding: 13px 14px 13px 12px; cursor: pointer; align-items: start;
+}
+.card > .row { cursor: default; }
+.card > summary::-webkit-details-marker { display: none; }
+.yr { font-family: var(--ff-display); font-size: 28px; line-height: 1; color: var(--ink); text-align: right; padding-top: 2px; }
+.yr small { display: block; font-family: var(--ff-body); font-size: 10px; letter-spacing: .1em; color: var(--ink-ghost); margin-top: 3px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 11.5px; color: var(--ink-ghost); margin-bottom: 3px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; padding: 1px 9px; border-radius: 999px; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent);
+}
+.txt { font-family: var(--ff-display); font-size: 18px; line-height: 1.3; color: var(--ink); }
+.thumb { width: 62px; height: 62px; border-radius: 10px; object-fit: cover; background: var(--bg-2); }
+.chev { display: none; }
+.card[open] > summary .thumb { transform: scale(1.03); }
+
+.more { padding: 0 14px 14px 98px; font-size: 13.5px; color: var(--ink-muted); display: grid; gap: 10px; }
+.more .pg { display: grid; gap: 2px; padding-left: 10px; border-left: 2px solid var(--border); }
+.more .pg a { font-weight: 500; color: var(--ink); text-underline-offset: 3px; }
+.more .pg em { font-size: 12px; color: var(--ink-ghost); }
+.more .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.mini { font-size: 12px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-2); text-decoration: none; color: var(--ink-soft); }
+.mini:hover { background: var(--bg); }
+
+/* person cards */
+.card.person > summary, .card.person > .row { grid-template-columns: 62px 1fr; }
+.avatar { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; background: color-mix(in srgb, var(--c) 18%, var(--bg-2)); display: grid; place-items: center; font-family: var(--ff-display); font-size: 22px; color: var(--c); border: 1px solid var(--border); }
+.person .txt { font-size: 19px; }
+.person .sub { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+.person .more { padding-left: 88px; }
+
+/* holidays */
+.hol { display: grid; gap: 10px; margin-top: .5rem; }
+.hol .card { --c: var(--c-society); }
+.hol .row { grid-template-columns: 1fr; }
+.hol .txt { font-size: 17px; }
+
+/* ── Quiz ───────────────────────────────────────────────── */
+.quiz { margin-top: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: clamp(1.1rem, 4vw, 2rem); text-align: center; animation: rise .4s both; }
+.quiz h2 { font-family: var(--ff-display); font-weight: 400; font-size: clamp(26px, 6vw, 36px); color: var(--ink); line-height: 1.15; }
+.quiz p.lead { margin: .6rem auto 1.2rem; max-width: 46ch; color: var(--ink-muted); }
+.q-top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--ink-ghost); margin-bottom: 1rem; }
+.q-bar { height: 5px; border-radius: 5px; background: var(--bg-2); overflow: hidden; margin-bottom: 1.2rem; }
+.q-bar i { display: block; height: 100%; background: var(--rust); transition: width .4s; }
+.q-text { font-family: var(--ff-display); font-size: clamp(20px, 4.6vw, 26px); line-height: 1.3; color: var(--ink); margin-bottom: 1.2rem; }
+.q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.q-opt {
+  padding: 15px 8px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--bg);
+  font-family: var(--ff-display); font-size: 26px; color: var(--ink); transition: transform .1s, background .15s, border-color .15s;
+}
+.q-opt:not(:disabled):hover { background: var(--bg-2); }
+.q-opt:not(:disabled):active { transform: scale(.96); }
+.q-opt.right { background: color-mix(in srgb, var(--c-science) 22%, var(--bg)); border-color: var(--c-science); }
+.q-opt.wrong { background: color-mix(in srgb, var(--c-war) 20%, var(--bg)); border-color: var(--c-war); animation: shake .35s; }
+.q-opt:disabled { cursor: default; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.q-fb { margin-top: 1.1rem; display: grid; gap: 10px; justify-items: center; }
+.q-fb p { color: var(--ink-soft); }
+.score-big { font-family: var(--ff-display); font-size: 84px; line-height: 1; color: var(--rust); }
+.burst { position: fixed; inset: 0; pointer-events: none; z-index: 90; overflow: hidden; }
+.burst span { position: absolute; top: -6vh; left: var(--x); font-size: 26px; animation: fall var(--t) linear forwards; }
+@keyframes fall { to { transform: translateY(112vh) rotate(540deg); } }
+
+/* ── States ─────────────────────────────────────────────── */
+.empty { text-align: center; padding: 3rem 1rem; color: var(--ink-muted); }
+.empty h3 { font-family: var(--ff-display); font-weight: 400; font-size: 26px; color: var(--ink); margin-bottom: .4rem; }
+.empty .pill-btn { margin-top: 1rem; }
+.sk { height: 84px; border-radius: 14px; background: var(--bg-2); position: relative; overflow: hidden; margin-bottom: 10px; }
+.sk::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: shimmer 1.5s infinite; }
+[data-theme="dark"] .sk::after { background: linear-gradient(90deg, transparent, rgba(255,255,255,.07), transparent); }
+@keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: var(--bg); padding: 9px 18px; border-radius: 999px; font-size: 13px; opacity: 0; pointer-events: none; transition: .3s; z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%); }
+
+footer { border-top: 1px solid var(--border); padding: 1.5rem 1.25rem; text-align: center; font-size: 12px; color: var(--ink-ghost); }
+footer a { color: var(--ink-muted); text-underline-offset: 2px; }
+footer a:hover { color: var(--ink); }
+
+/* ── Phone layout ───────────────────────────────────────── */
+@media (max-width: 700px) {
+  .tagline { display: none; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .hero { padding-top: 1.6rem; }
+  .nav-btn { width: 40px; height: 40px; font-size: 22px; }
+
+  .tabs-wrap { position: fixed; top: auto; bottom: 0; left: 0; right: 0; padding: 0; margin: 0; }
+  .tabs-wrap .tabs {
+    width: 100%; border-radius: 0; border: 0; border-top: 1px solid var(--border); justify-content: space-around; gap: 0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bg) 92%, transparent);
+  }
+  .tab { flex: 1; flex-direction: column; gap: 1px; padding: 6px 2px; border-radius: 12px; font-size: 11px; }
+  .tab .ti { font-size: 20px; }
+  .tab .tc { display: none; }
+
+  .spotlight { grid-template-columns: 1fr; }
+  .spot-img { height: 190px; min-height: 0; }
+  .spot-body { padding: 1.1rem 1.2rem; }
+
+  .chips { flex-wrap: nowrap; position: sticky; top: 0; z-index: 25; background: var(--bg); margin: 0 -1.25rem; padding: 8px 1.25rem; border-bottom: 1px solid var(--border); }
+  .search { flex-basis: 100%; }
+
+  .card > summary, .card > .row { grid-template-columns: 54px 1fr auto; gap: 10px; padding: 12px 12px 12px 10px; }
+  .yr { font-size: 22px; }
+  .txt { font-size: 17px; }
+  .thumb { width: 52px; height: 52px; }
+  .card.person > summary, .card.person > .row { grid-template-columns: 54px 1fr; }
+  .avatar { width: 54px; height: 54px; }
+  .more { padding: 0 12px 13px 12px; }
+  .person .more { padding-left: 12px; }
+  .group-head h2 { font-size: 24px; }
+  .q-opt { font-size: 23px; padding: 14px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body>
+<div class="grain"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <span class="logo">On<i>This</i>Day</span>
+    <span class="tagline">history, one day at a time</span>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="eyebrow" id="dayName">&nbsp;</p>
+  <div class="date-row">
+    <button class="nav-btn" id="prevBtn" aria-label="Previous day">‹</button>
+    <h1 class="hero-date" id="heroDate"><span class="hero-month" id="monthName">—</span><span class="hero-day" id="dayNum">—</span></h1>
+    <button class="nav-btn" id="nextBtn" aria-label="Next day">›</button>
+  </div>
+  <p class="hero-meta" id="heroMeta">Loading…</p>
+  <div class="hero-actions">
+    <button class="pill-btn primary" id="todayBtn">Today</button>
+    <select id="monthSel" aria-label="Month"></select>
+    <select id="daySel" aria-label="Day"></select>
+    <button class="pill-btn" id="randomBtn">🎲 Random day</button>
+  </div>
+</section>
+
+<main>
+  <section id="spotlight" hidden></section>
+
+  <div class="tabs-wrap">
+    <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="events"   aria-selected="true"><span class="ti">📰</span><span>Events</span><span class="tc" data-count="events"></span></button>
+      <button class="tab" role="tab" data-tab="births"   aria-selected="false"><span class="ti">🎂</span><span>Born</span><span class="tc" data-count="births"></span></button>
+      <button class="tab" role="tab" data-tab="deaths"   aria-selected="false"><span class="ti">🕯️</span><span>Died</span><span class="tc" data-count="deaths"></span></button>
+      <button class="tab" role="tab" data-tab="holidays" aria-selected="false"><span class="ti">🎈</span><span>Holidays</span><span class="tc" data-count="holidays"></span></button>
+      <button class="tab" role="tab" data-tab="quiz"     aria-selected="false"><span class="ti">🧠</span><span>Quiz</span></button>
+    </nav>
+  </div>
+
+  <div class="toolbar" id="toolbar">
+    <div class="seg" role="group" aria-label="Group by" id="groupSeg">
+      <button data-group="era"   aria-pressed="true">Era</button>
+      <button data-group="topic" aria-pressed="false">Topic</button>
+      <button data-group="flat"  aria-pressed="false">Flat</button>
+    </div>
+    <button class="pill-btn" id="sortBtn" aria-label="Toggle sort order">Newest first ↓</button>
+    <input class="search" id="search" type="search" placeholder="Search this day…" aria-label="Search" autocomplete="off" />
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by topic"></div>
+
+  <div id="feed" aria-live="polite"></div>
+</main>
+
+<footer>
+  <p>Data via <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> · Open source on <a href="https://github.com/dunkyoreo/OnThisDay" target="_blank" rel="noopener">GitHub</a> · Topics are auto-detected, so a few may be off</p>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   OnThisDay — single-file edition
+   Data: Wikipedia "On this day" REST feed (free, no key)
+   https://en.wikipedia.org/api/rest_v1/#/Feed/onThisDay
+   ═══════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const API = 'https://en.wikipedia.org/api/rest_v1/feed/onthisday/all';
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const THIS_YEAR = new Date().getFullYear();
+
+/* ── tiny helpers ─────────────────────────────────────── */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function h(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat().forEach(c => { if (c == null || c === false) return; n.append(c.nodeType ? c : document.createTextNode(c)); });
+  return n;
+}
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+};
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ── topics (keyword scoring, whole-word matching) ────── */
+const CATS = {
+  war:         { label: 'Conflict',    emoji: '⚔️', re: /\b(wars?|warfare|battles?|invad\w*|invasion|bomb\w*|troops|military|army|armies|siege|revolt\w*|rebel\w*|coup|assassinat\w*|massacre\w*|genocide|nuclear|missiles?|insurgen\w*|terroris\w*|hostages?|ceasefire|armistice|surrender\w*|offensive|airstrikes?|navy|naval|soldiers?|warship|guerrilla|conquer\w*|occupation)\b/gi },
+  disaster:    { label: 'Disaster',    emoji: '🌋', re: /\b(earthquakes?|tsunami|hurricane\w*|floods?|flooding|eruption|volcan\w*|fires?|wildfires?|shipwreck\w*|sank|sinks|crash\w*|disasters?|famine|drought|explosion|storms?|cyclone|typhoon|tornado\w*|avalanche|collapse\w*|epidemic|pandemic|plague|outbreak|derail\w*|capsiz\w*|tragedy|death toll|landslide|blaze|accident)\b/gi },
+  science:     { label: 'Science & Tech', emoji: '🔬', re: /\b(discover\w*|spacecraft|space|orbit\w*|telescope|genes?|genetic\w*|dna|theor\w*|experiment\w*|scientists?|physic\w*|chemi\w*|biolog\w*|vaccin\w*|medic\w*|astronaut\w*|mission|probe|satellite|rover|genome|invent\w*|patent\w*|computers?|internet|software|engineer\w*|mathematic\w*|astronom\w*|nobel|surgeon|surgery|launch\w*|rocket\w*|nasa|comet|planet\w*|moon|mars|apollo|virus|technology|electric\w*|laser|robot\w*|algorithm|antibiotic\w*|physician|inventor|programmer)\b/gi },
+  exploration: { label: 'Exploration', emoji: '🧭', re: /\b(expedition|explor\w*|voyage|sailed|sails|navigator|circumnavigat\w*|arctic|antarctic\w*|pole|summit|mountaineer\w*|everest|landed|ocean|crossed|shipwrecked|trek|pioneer\w*|settlers?)\b/gi },
+  politics:    { label: 'Politics',    emoji: '🏛️', re: /\b(president|prime minister|parliament\w*|elections?|elected|treaty|constitution\w*|independence|republic\w*|united nations|senate|senator|congress|legislat\w*|government|colon\w*|empire|emperor|king|queen|monarch\w*|signed|ratif\w*|proclaim\w*|abolish\w*|minister|governor|resign\w*|protest\w*|civil rights|votes?|voting|laws?|nato|politician|statesman|diplomat|dictator|chancellor|regime|annex\w*|referendum|sovereign\w*|demonstrat\w*)\b/gi },
+  sports:      { label: 'Sports',      emoji: '🏅', re: /\b(champion\w*|tournament|league|cup|olympic\w*|races?|racing|marathon|match|grand prix|medal\w*|football\w*|soccer|cricket\w*|tennis|golf\w*|baseball|basketball|boxing|boxer|athlete\w*|players?|sprinter|swimmer|cyclist|wrestl\w*|nba|nfl|fifa|formula one|hockey|rugby|jockey|sports?|coach|racer)\b/gi },
+  culture:     { label: 'Arts & Culture', emoji: '🎭', re: /\b(films?|movies?|albums?|music\w*|novels?|books?|publish\w*|artists?|paint\w*|theat\w*|awards?|premiere\w*|broadcast\w*|television|tv|radio|studio|concert|academy award|grammy|actors?|actress\w*|singers?|composers?|writers?|poets?|authors?|directors?|comedian\w*|rapper|band|opera|symphony|ballet|sculpt\w*|photograph\w*|fashion|architect\w*|museum|series|song\w*|released|novelist|playwright|filmmaker|cartoonist|dancer|designer|poem|magazine|newspaper|comic)\b/gi },
+  society:     { label: 'Society',     emoji: '🌍', re: /\b(church|pope|religio\w*|saint|bishop|cathedral|founded|establish\w*|universit\w*|school|strike|union|rights|women|suffrage|slave\w*|company|bank|stock|market|business\w*|economist|philanthrop\w*|activist|philosoph\w*|theolog\w*|entrepreneur|industrialist|missionary|priest|monk|jewish|muslim|christian|hindu|buddhis\w*)\b/gi }
+};
+const CAT_KEYS = Object.keys(CATS);
+function categorise(text) {
+  let best = 'society', score = 0;
+  for (const k of CAT_KEYS) {
+    const m = text.match(CATS[k].re);
+    if (m && m.length > score) { score = m.length; best = k; }
+  }
+  return best;
+}
+
+/* ── eras ─────────────────────────────────────────────── */
+const ERAS = [
+  { max: 499,  emoji: '🏺', name: 'The Ancient World',     range: 'before 500' },
+  { max: 1499, emoji: '🏰', name: 'The Middle Ages',       range: '500 – 1499' },
+  { max: 1699, emoji: '⛵', name: 'Age of Discovery',      range: '1500 – 1699' },
+  { max: 1799, emoji: '🕯️', name: 'Age of Revolutions',   range: '1700 – 1799' },
+  { max: 1899, emoji: '🚂', name: 'The 1800s',             range: '1800 – 1899' },
+  { max: 1945, emoji: '✈️', name: 'World Wars Era',        range: '1900 – 1945' },
+  { max: 1999, emoji: '🚀', name: 'Postwar & Cold War',    range: '1946 – 1999' },
+  { max: 9999, emoji: '📱', name: 'The 21st Century',      range: '2000 – now' }
+];
+const eraOf = y => ERAS.find(e => y <= e.max);
+const fmtYear = y => y < 0 ? `${-y} BC` : String(y);
+function agoText(y) {
+  const n = THIS_YEAR - y;
+  if (n <= 0) return 'this year';
+  if (n === 1) return 'last year';
+  return n.toLocaleString() + ' years ago';
+}
+
+/* ── state ────────────────────────────────────────────── */
+const state = {
+  m: 1, d: 1, data: null, token: 0,
+  tab: 'events', cat: 'all', group: 'era', sort: 'new', q: '',
+  spotIdx: 0, spotList: [], quiz: null
+};
+const cache = new Map();
+
+/* ── data loading ─────────────────────────────────────── */
+function normItem(it, kind) {
+  const pages = (it.pages || []).filter(p => p && p.title);
+  const p0 = pages[0];
+  const thumbPage = pages.find(p => p.thumbnail && p.thumbnail.source);
+  const text = (it.text || '').trim();
+  const person = kind === 'births' || kind === 'deaths';
+  const name = person ? ((p0 && p0.title) || text.split(',')[0]) : null;
+  const desc = person ? ((p0 && p0.description) || text.split(',').slice(1).join(',').trim()) : null;
+  const descs = pages.map(p => p.description || '').join(' ');
+  return {
+    kind,
+    year: typeof it.year === 'number' ? it.year : null,
+    text, name, desc,
+    thumb: thumbPage ? thumbPage.thumbnail.source : null,
+    pages: pages.map(p => ({
+      title: p.title,
+      desc: p.description || '',
+      extract: p.extract || '',
+      url: (p.content_urls && p.content_urls.desktop && p.content_urls.desktop.page) ||
+           ('https://en.wikipedia.org/wiki/' + encodeURIComponent(p.title.replace(/ /g, '_')))
+    })),
+    cat: categorise(person ? `${desc} ${desc} ${text}` : `${text} ${text} ${descs}`)
+  };
+}
+function normalise(raw) {
+  const out = {};
+  for (const k of ['events', 'births', 'deaths', 'holidays', 'selected']) {
+    out[k] = (raw[k] || []).map(it => normItem(it, k === 'selected' ? 'events' : k));
+  }
+  return out;
+}
+async function fetchDay(m, d) {
+  const key = `${m}-${d}`;
+  if (cache.has(key)) return cache.get(key);
+  const mm = String(m).padStart(2, '0'), dd = String(d).padStart(2, '0');
+  const res = await fetch(`${API}/${mm}/${dd}`, { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`Wikipedia returned ${res.status}`);
+  const data = normalise(await res.json());
+  cache.set(key, data);
+  return data;
+}
+
+/* ── date handling ────────────────────────────────────── */
+const dayCount = m => new Date(2024, m, 0).getDate();   // 2024 = leap year, so Feb 29 exists
+function shiftDay(delta) {
+  const dt = new Date(2024, state.m - 1, state.d + delta);
+  go(dt.getMonth() + 1, dt.getDate());
+}
+function go(m, d) {
+  state.m = m; state.d = d;
+  state.quiz = null; state.cat = 'all'; state.q = ''; $('#search').value = '';
+  history.replaceState(null, '', `#${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`);
+  paintHero();
+  loadDay();
+}
+function paintHero() {
+  const now = new Date();
+  const isToday = state.m === now.getMonth() + 1 && state.d === now.getDate();
+  $('#monthName').textContent = MONTHS[state.m - 1];
+  $('#dayNum').textContent = state.d;
+  const dow = new Date(THIS_YEAR, state.m - 1, state.d).getDay();
+  $('#dayName').textContent = isToday ? `Today · ${DAYS[now.getDay()]}` : `${DAYS[dow]} this year`;
+  $('#monthSel').value = state.m;
+  fillDays();
+  $('#daySel').value = state.d;
+  $('#todayBtn').hidden = isToday;
+  document.title = `${MONTHS[state.m - 1]} ${state.d} in History — OnThisDay`;
+  const hd = $('#heroDate'); hd.classList.remove('flip'); void hd.offsetWidth; hd.classList.add('flip');
+}
+function fillDays() {
+  const sel = $('#daySel'), n = dayCount(state.m);
+  if (sel.options.length === n) return;
+  sel.replaceChildren(...Array.from({ length: n }, (_, i) => h('option', { value: i + 1, text: i + 1 })));
+}
+
+async function loadDay() {
+  const token = ++state.token;
+  state.data = null;
+  $('#spotlight').hidden = true;
+  $('#heroMeta').textContent = 'Digging through the archives…';
+  $$('[data-count]').forEach(el => el.textContent = '');
+  showSkeleton();
+  syncControls();
+  try {
+    const data = await fetchDay(state.m, state.d);
+    if (token !== state.token) return;
+    state.data = data;
+    $('#heroMeta').textContent = `${data.events.length} events · ${data.births.length} births · ${data.deaths.length} deaths`;
+    $$('[data-count]').forEach(el => el.textContent = data[el.dataset.count].length);
+    buildSpotlight();
+    render();
+  } catch (err) {
+    if (token !== state.token) return;
+    console.error(err);
+    $('#heroMeta').textContent = '';
+    const feed = $('#feed');
+    feed.replaceChildren(h('div', { class: 'empty' },
+      h('h3', { text: 'Couldn’t reach Wikipedia' }),
+      h('p', { text: 'Check your connection and try again.' }),
+      h('button', { class: 'pill-btn primary', text: 'Retry', onclick: loadDay })));
+  }
+}
+function showSkeleton() {
+  $('#feed').replaceChildren(...Array.from({ length: 6 }, () => h('div', { class: 'sk' })));
+}
+
+/* ── spotlight ────────────────────────────────────────── */
+function buildSpotlight() {
+  const seen = new Set();
+  state.spotList = [...state.data.selected, ...state.data.events].filter(e => {
+    if (!e.thumb || e.year == null || seen.has(e.text)) return false;
+    seen.add(e.text); return true;
+  });
+  state.spotIdx = Math.floor(Math.random() * Math.max(1, Math.min(state.spotList.length, 6)));
+  renderSpotlight();
+}
+function renderSpotlight() {
+  const box = $('#spotlight');
+  if (!state.spotList.length) { box.hidden = true; return; }
+  const e = state.spotList[state.spotIdx % state.spotList.length];
+  const big = e.thumb.replace(/\/\d+px-/, '/640px-');
+  const img = h('div', { class: 'spot-img', role: 'img', 'aria-label': e.pages[0] ? e.pages[0].title : 'Event image' });
+  img.style.backgroundImage = `url("${big}")`;
+  const probe = new Image(); probe.onerror = () => { img.style.backgroundImage = `url("${e.thumb}")`; }; probe.src = big;
+  box.replaceChildren(h('article', { class: 'spotlight' },
+    img,
+    h('div', { class: 'spot-body' },
+      h('p', { class: 'spot-kicker', text: `✨ Spotlight · ${agoText(e.year)}` }),
+      h('p', { class: 'spot-year', text: fmtYear(e.year) }),
+      h('p', { class: 'spot-text', text: e.text }),
+      h('div', { class: 'spot-actions' },
+        h('button', { text: 'Another ↻', onclick: () => { state.spotIdx++; renderSpotlight(); } }),
+        e.pages[0] && h('a', { href: e.pages[0].url, target: '_blank', rel: 'noopener', text: 'Read more ↗' })))));
+  box.hidden = false;
+}
+
+/* ── filtering / sorting / grouping ───────────────────── */
+function currentItems() {
+  const list = state.data ? state.data[state.tab] || [] : [];
+  const q = state.q.trim().toLowerCase();
+  if (!q) return list;
+  return list.filter(it =>
+    it.text.toLowerCase().includes(q) ||
+    (it.name || '').toLowerCase().includes(q) ||
+    (it.desc || '').toLowerCase().includes(q) ||
+    it.pages.some(p => p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
+}
+function sortItems(list) {
+  const dir = state.sort === 'new' ? -1 : 1;
+  return [...list].sort((a, b) => dir * (a.year - b.year));
+}
+function groupItems(list) {
+  if (state.group === 'flat') return [{ key: 'all', items: list }];
+  if (state.group === 'topic') {
+    const map = new Map();
+    list.forEach(it => { if (!map.has(it.cat)) map.set(it.cat, []); map.get(it.cat).push(it); });
+    return [...map.entries()].sort((a, b) => b[1].length - a[1].length)
+      .map(([k, items]) => ({ key: k, cat: k, emoji: CATS[k].emoji, title: CATS[k].label, meta: `${items.length}`, items }));
+  }
+  const groups = [];
+  const order = state.sort === 'new' ? [...ERAS].reverse() : ERAS;
+  order.forEach(er => {
+    const items = list.filter(it => eraOf(it.year) === er);
+    if (items.length) groups.push({ key: er.name, emoji: er.emoji, title: er.name, meta: `${er.range} · ${items.length}`, items });
+  });
+  return groups;
+}
+
+/* ── controls ─────────────────────────────────────────── */
+function syncControls() {
+  const browse = state.tab === 'events' || state.tab === 'births' || state.tab === 'deaths';
+  $('#toolbar').hidden = !browse;
+  $('#chips').hidden = !browse;
+  $$('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === state.tab)));
+  $$('#groupSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.group === state.group)));
+  $('#sortBtn').textContent = state.sort === 'new' ? 'Newest first ↓' : 'Oldest first ↑';
+}
+function renderChips(items) {
+  const counts = {};
+  items.forEach(it => counts[it.cat] = (counts[it.cat] || 0) + 1);
+  if (state.cat !== 'all' && !counts[state.cat]) state.cat = 'all';
+  const chips = [h('button', {
+    class: 'chip', 'aria-pressed': String(state.cat === 'all'), onclick: () => { state.cat = 'all'; render(); }
+  }, 'All ', h('b', { text: items.length }))];
+  CAT_KEYS.filter(k => counts[k]).sort((a, b) => counts[b] - counts[a]).forEach(k => {
+    const b = h('button', {
+      class: `chip cat-${k}`, 'aria-pressed': String(state.cat === k),
+      onclick: () => { state.cat = state.cat === k ? 'all' : k; render(); }
+    }, `${CATS[k].emoji} ${CATS[k].label} `, h('b', { text: counts[k] }));
+    chips.push(b);
+  });
+  $('#chips').replaceChildren(...chips);
+}
+
+/* ── cards ────────────────────────────────────────────── */
+function share(it) {
+  const body = it.kind === 'births' ? `${it.name} was born in ${fmtYear(it.year)}`
+             : it.kind === 'deaths' ? `${it.name} died in ${fmtYear(it.year)}`
+             : it.year != null ? `${fmtYear(it.year)}: ${it.text}` : it.text;
+  const text = `On this day (${MONTHS[state.m - 1]} ${state.d}) — ${body}`;
+  const url = it.pages[0] ? it.pages[0].url : location.href;
+  if (navigator.share) navigator.share({ title: 'OnThisDay', text, url }).catch(() => {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(`${text}\n${url}`).then(() => toast('Copied to clipboard'), () => toast('Couldn’t copy'));
+}
+function moreBlock(it, limit) {
+  return h('div', { class: 'more' },
+    it.pages.slice(0, limit).map(p => h('div', { class: 'pg' },
+      h('a', { href: p.url, target: '_blank', rel: 'noopener', text: p.title + ' ↗' }),
+      p.desc && h('em', { text: p.desc }),
+      p.extract && h('span', { text: p.extract.length > 260 ? p.extract.slice(0, p.extract.lastIndexOf(' ', 260)) + '…' : p.extract }))),
+    h('div', { class: 'acts' }, h('button', { class: 'mini', text: '↗ Share', onclick: () => share(it) })));
+}
+function yearBlock(y) {
+  const bc = y < 0;
+  return h('div', { class: 'yr' }, bc ? String(-y) : String(y), h('small', { text: bc ? 'BC' : agoText(y).replace(' years ago', ' yrs ago') }));
+}
+function eventCard(it, i) {
+  const c = CATS[it.cat];
+  const main = h('div', {},
+    h('div', { class: 'meta' }, h('span', { class: 'tag', text: `${c.emoji} ${c.label}` })),
+    h('p', { class: 'txt', text: it.text }));
+  const head = [yearBlock(it.year), main,
+    it.thumb ? h('img', { class: 'thumb', src: it.thumb, alt: '', loading: 'lazy', onerror: e => e.target.remove() }) : h('span')];
+  const cls = `card cat-${it.cat}`;
+  if (!it.pages.length) return h('div', { class: cls, style: `--i:${Math.min(i, 12)}` }, h('div', { class: 'row' }, head));
+  return h('details', { class: cls, style: `--i:${Math.min(i, 12)}` }, h('summary', {}, head), moreBlock(it, 3));
+}
+function personCard(it, i) {
+  const c = CATS[it.cat];
+  const initials = (it.name || '?').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  const pic = it.thumb ? h('img', { class: 'avatar', src: it.thumb, alt: '', loading: 'lazy',
+    onerror: e => e.target.replaceWith(h('div', { class: 'avatar', text: initials })) }) : h('div', { class: 'avatar', text: initials });
+  const verb = it.kind === 'births' ? '🎂 Born' : '🕯️ Died';
+  const main = h('div', {},
+    h('div', { class: 'meta' },
+      h('span', { text: `${verb} ${fmtYear(it.year)}` }), h('span', { text: '·' }), h('span', { text: agoText(it.year) }),
+      h('span', { class: 'tag', text: `${c.emoji} ${c.label}` })),
+    h('p', { class: 'txt', text: it.name }),
+    it.desc && h('p', { class: 'sub', text: it.desc }));
+  const cls = `card person cat-${it.cat}`;
+  if (!it.pages.length) return h('div', { class: cls, style: `--i:${Math.min(i, 12)}` }, h('div', { class: 'row' }, pic, main));
+  return h('details', { class: cls, style: `--i:${Math.min(i, 12)}` }, h('summary', {}, pic, main), moreBlock(it, 1));
+}
+
+/* ── render ───────────────────────────────────────────── */
+function render() {
+  syncControls();
+  if (!state.data) return;
+  if (state.tab === 'quiz') return renderQuiz();
+  if (state.tab === 'holidays') return renderHolidays();
+
+  const base = currentItems();
+  renderChips(base);
+  const filtered = state.cat === 'all' ? base : base.filter(it => it.cat === state.cat);
+  const feed = $('#feed');
+  if (!filtered.length) {
+    feed.replaceChildren(h('div', { class: 'empty' },
+      h('h3', { text: 'Nothing here' }),
+      h('p', { text: state.q ? `No results for “${state.q}”.` : 'No items match this filter.' }),
+      h('button', { class: 'pill-btn', text: 'Clear filters', onclick: () => { state.q = ''; state.cat = 'all'; $('#search').value = ''; render(); } })));
+    return;
+  }
+  const make = state.tab === 'events' ? eventCard : personCard;
+  let n = 0;
+  const groups = groupItems(sortItems(filtered));
+  feed.replaceChildren(...groups.map(g => {
+    const list = h('div', { class: 'list' }, g.items.map(it => make(it, n++)));
+    if (g.key === 'all' && !g.title) return h('div', { class: 'group' }, list);
+    return h('section', { class: `group ${g.cat ? 'cat-' + g.cat : ''}` },
+      h('div', { class: 'group-head' }, h('span', { class: 'ge', text: g.emoji }), h('h2', { text: g.title }), h('span', { class: 'gm', text: g.meta })),
+      list);
+  }));
+}
+function renderHolidays() {
+  const items = state.data.holidays;
+  const feed = $('#feed');
+  if (!items.length) {
+    feed.replaceChildren(h('div', { class: 'empty' }, h('h3', { text: 'No holidays listed' }), h('p', { text: 'Wikipedia has no observances recorded for this date.' })));
+    return;
+  }
+  feed.replaceChildren(h('div', { class: 'group' },
+    h('div', { class: 'group-head' }, h('span', { class: 'ge', text: '🎈' }), h('h2', { text: 'Holidays & observances' }), h('span', { class: 'gm', text: String(items.length) })),
+    h('div', { class: 'hol' }, items.map((it, i) => {
+      const link = it.pages[0];
+      return h('div', { class: 'card', style: `--i:${Math.min(i, 12)}` },
+        h('div', { class: 'row' }, h('div', {},
+          h('p', { class: 'txt', text: it.text }),
+          link && h('p', { class: 'meta', style: 'margin:6px 0 0' }, h('a', { class: 'mini', href: link.url, target: '_blank', rel: 'noopener', text: `${link.title} ↗` })))));
+    }))));
+}
+
+/* ── quiz ─────────────────────────────────────────────── */
+function makeOptions(year) {
+  const age = THIS_YEAR - year;
+  const spread = age < 30 ? 4 : age < 100 ? 12 : age < 300 ? 30 : age < 800 ? 80 : 200;
+  const set = new Set([year]);
+  let tries = 0;
+  while (set.size < 4 && tries++ < 80) {
+    const off = Math.max(2, Math.round(spread * (0.4 + Math.random() * 2.2))) * (Math.random() < .5 ? -1 : 1);
+    const y = year + off;
+    if (y > 0 && y <= THIS_YEAR) set.add(y);
+  }
+  for (let k = 1; set.size < 4; k++) set.add(year + k * 7);
+  return [...set].sort((a, b) => a - b);
+}
+function startQuiz() {
+  const pool = shuffle(state.data.events.filter(e => e.year != null && e.year > 0 && !e.text.includes(String(e.year))));
+  const qs = pool.slice(0, 5).map(e => ({ e, opts: makeOptions(e.year) }));
+  state.quiz = { qs, i: 0, score: 0, streak: 0, picked: null };
+  renderQuiz();
+}
+function burst() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = h('div', { class: 'burst', 'aria-hidden': 'true' });
+  const bits = ['🎉', '✨', '📜', '⭐', '🎊'];
+  for (let i = 0; i < 30; i++) {
+    const s = h('span', { text: bits[i % bits.length] });
+    s.style.setProperty('--x', Math.random() * 96 + 'vw');
+    s.style.setProperty('--t', (1.6 + Math.random() * 1.4) + 's');
+    s.style.animationDelay = Math.random() * .6 + 's';
+    wrap.append(s);
+  }
+  document.body.append(wrap); setTimeout(() => wrap.remove(), 3400);
+}
+function renderQuiz() {
+  const feed = $('#feed'), qz = state.quiz;
+  if (!qz) {
+    const ok = state.data.events.filter(e => e.year > 0).length >= 3;
+    const best = store.get('otd-best');
+    feed.replaceChildren(h('div', { class: 'quiz' },
+      h('h2', { text: 'Guess the year 🧠' }),
+      h('p', { class: 'lead', text: ok
+        ? `Five events from ${MONTHS[state.m - 1]} ${state.d}. Can you pin down when each one happened?`
+        : 'Not enough events on this date for a quiz. Try another day!' }),
+      best && h('p', { class: 'lead', text: `Your best: ${best}/5` }),
+      ok ? h('button', { class: 'pill-btn primary', text: 'Start quiz', onclick: startQuiz })
+         : h('button', { class: 'pill-btn primary', text: '🎲 Random day', onclick: randomDay })));
+    return;
+  }
+  if (qz.i >= qz.qs.length) {
+    const s = qz.score, prevBest = +store.get('otd-best') || 0;
+    if (s > prevBest) store.set('otd-best', String(s));
+    const title = ['Time-travel tourist 🧳', 'Time-travel tourist 🧳', 'Curious wanderer 🗺️', 'History buff 📚', 'Chrononaut 🛰️', 'Time Lord 👑'][s];
+    if (s === qz.qs.length) burst();
+    feed.replaceChildren(h('div', { class: 'quiz' },
+      h('p', { class: 'score-big', text: `${s}/${qz.qs.length}` }),
+      h('h2', { text: title }),
+      h('p', { class: 'lead', text: s > prevBest && prevBest ? 'New personal best!' : 'Try another day for a fresh set of questions.' }),
+      h('div', { class: 'hero-actions' },
+        h('button', { class: 'pill-btn primary', text: 'Play again', onclick: startQuiz }),
+        h('button', { class: 'pill-btn', text: '🎲 Random day', onclick: randomDay }))));
+    return;
+  }
+  const q = qz.qs[qz.i], answered = qz.picked != null, right = q.e.year;
+  feed.replaceChildren(h('div', { class: 'quiz' },
+    h('div', { class: 'q-top' }, h('span', { text: `Question ${qz.i + 1} of ${qz.qs.length}` }), h('span', { text: qz.streak > 1 ? `🔥 ${qz.streak} in a row` : `Score ${qz.score}` })),
+    h('div', { class: 'q-bar' }, h('i', { style: `width:${(qz.i + (answered ? 1 : 0)) / qz.qs.length * 100}%` })),
+    h('p', { class: 'q-text', text: q.e.text }),
+    h('div', { class: 'q-opts' }, q.opts.map(y => h('button', {
+      class: 'q-opt' + (answered ? (y === right ? ' right' : y === qz.picked ? ' wrong' : '') : ''),
+      disabled: answered, text: String(y),
+      onclick: () => {
+        qz.picked = y;
+        if (y === right) { qz.score++; qz.streak++; } else qz.streak = 0;
+        renderQuiz();
+      }
+    }))),
+    answered && h('div', { class: 'q-fb' },
+      h('p', { text: qz.picked === right ? '✅ Spot on!' : `❌ It was ${right}, ${agoText(right)}.` }),
+      q.e.pages[0] && h('a', { class: 'mini', href: q.e.pages[0].url, target: '_blank', rel: 'noopener', text: `About: ${q.e.pages[0].title} ↗` }),
+      h('button', { class: 'pill-btn primary', text: qz.i + 1 < qz.qs.length ? 'Next →' : 'See score', onclick: () => { qz.i++; qz.picked = null; renderQuiz(); } }))));
+}
+
+/* ── wiring ───────────────────────────────────────────── */
+function randomDay() {
+  const dt = new Date(2024, 0, 1 + Math.floor(Math.random() * 366));
+  go(dt.getMonth() + 1, dt.getDate());
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function setTab(t) {
+  state.tab = t; state.cat = 'all';
+  render();
+  const anchor = ($('#toolbar').hidden ? $('#feed') : $('#toolbar')).getBoundingClientRect().top + window.scrollY - 70;
+  if (window.scrollY > anchor) window.scrollTo({ top: Math.max(0, anchor), behavior: 'smooth' });
+}
+
+function init() {
+  /* selects */
+  $('#monthSel').replaceChildren(...MONTHS.map((n, i) => h('option', { value: i + 1, text: n })));
+  $('#monthSel').addEventListener('change', e => {
+    state.m = +e.target.value; state.d = Math.min(state.d, dayCount(state.m)); fillDays(); go(state.m, state.d);
+  });
+  $('#daySel').addEventListener('change', e => go(state.m, +e.target.value));
+  $('#prevBtn').addEventListener('click', () => shiftDay(-1));
+  $('#nextBtn').addEventListener('click', () => shiftDay(1));
+  $('#todayBtn').addEventListener('click', () => { const n = new Date(); go(n.getMonth() + 1, n.getDate()); });
+  $('#randomBtn').addEventListener('click', randomDay);
+
+  /* tabs & controls */
+  $$('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+  $$('#groupSeg button').forEach(b => b.addEventListener('click', () => { state.group = b.dataset.group; render(); }));
+  $('#sortBtn').addEventListener('click', () => { state.sort = state.sort === 'new' ? 'old' : 'new'; render(); });
+  let st;
+  $('#search').addEventListener('input', e => { clearTimeout(st); st = setTimeout(() => { state.q = e.target.value; render(); }, 150); });
+
+  /* theme */
+  const tb = $('#themeBtn');
+  const paintTheme = () => tb.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙';
+  paintTheme();
+  tb.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    store.set('theme', next); paintTheme();
+    const meta = $('meta[name="theme-color"]'); if (meta) meta.content = next === 'dark' ? '#1A1715' : '#F5F0E8';
+  });
+
+  /* keyboard: ← → change day */
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowLeft') shiftDay(-1);
+    if (e.key === 'ArrowRight') shiftDay(1);
+  });
+
+  /* start date: #MM-DD in the URL, otherwise today */
+  const now = new Date();
+  let m = now.getMonth() + 1, d = now.getDate();
+  const hm = /^#(\d{2})-(\d{2})$/.exec(location.hash);
+  if (hm && +hm[1] >= 1 && +hm[1] <= 12 && +hm[2] >= 1 && +hm[2] <= dayCount(+hm[1])) { m = +hm[1]; d = +hm[2]; }
+  go(m, d);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
